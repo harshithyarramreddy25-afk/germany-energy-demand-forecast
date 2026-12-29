@@ -1,0 +1,13 @@
+{
+  "data": "Real hourly German total grid load, Bundesnetzagentur | SMARD.de (filter 410), CC BY 4.0",
+  "rows_total": 4061,
+  "period_start": "2026-07-13 00:00:00+02:00",
+  "period_end": "2026-12-29 03:00:00+01:00",
+  "test_hours": 336,
+  "model_mae_mw": 3535.3,
+  "model_rmse_mw": 5196.6,
+  "model_mape_pct": 6.838,
+  "baseline_seasonal_naive_mae_mw": 6366.5,
+  "baseline_seasonal_naive_mape_pct": 12.398,
+  "mean_load_mw_test": 53297.7
+}
