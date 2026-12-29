@@ -31,8 +31,18 @@ docker build -t germany-energy-demand-forecast . && docker run -p 8000:8000 germ
 ```
 
 ## Results
-See `metrics.json` generated from the live SMARD fetch at build time
-(model vs seasonal-naive MAE/MAPE on the last 14 days).
+Measured on real SMARD data, last 14 days held out (336 hours, incl. the
+Christmas load drop), snapshot in `metrics.json`:
+
+| Model | MAE | MAPE |
+| --- | ---: | ---: |
+| Gradient boosting | **3,535 MW** | **6.84%** |
+| Seasonal naive (same hour last week) | 6,367 MW | 12.40% |
+
+Mean test load was 53,298 MW. `/forecast/next-hour` builds features for the
+timestamp one hour after the last observation (calendar features for that
+future hour; lags/rolling means from observed load only) and returns both
+`based_on_last_observation` and `forecast_for`.
 
 ## Limitations / next steps
 Fixed-date German holidays + Christmas period are included; movable feasts, weather (temperature/wind/solar) and price features are not yet;
